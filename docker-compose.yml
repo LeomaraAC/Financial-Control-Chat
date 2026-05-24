@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  chat-api:
+    build: .
+    command: flask run --host=0.0.0.0 --port=5000
+    ports:
+      - "5001:5000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - .:/app
