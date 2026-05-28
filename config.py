@@ -31,8 +31,8 @@ class Config:
         "development-jwt-secret-key-with-32-bytes",
     )
     JWT_ALGORITHMS = _as_list(os.getenv("JWT_ALGORITHMS"), ["HS256"])
-    AUTH_API_BASE_URL = os.getenv(
-        "AUTH_API_BASE_URL",
+    API_BASE_URL = os.getenv(
+        "API_BASE_URL",
         "http://host.docker.internal:5000",
     )
     AUTH_API_REFRESH_PATH = os.getenv("AUTH_API_REFRESH_PATH", "/auth/refresh")

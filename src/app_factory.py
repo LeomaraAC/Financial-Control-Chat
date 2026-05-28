@@ -37,7 +37,7 @@ def _register_services(app: Flask) -> None:
         algorithms=app.config["JWT_ALGORITHMS"],
     )
     auth_api_client = AuthAPIClient(
-        base_url=app.config["AUTH_API_BASE_URL"],
+        base_url=app.config["API_BASE_URL"],
         refresh_path=app.config["AUTH_API_REFRESH_PATH"],
         timeout=app.config["REQUEST_TIMEOUT_SECONDS"],
         http_client=http_client,

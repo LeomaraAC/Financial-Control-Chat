@@ -39,7 +39,7 @@ def app(secret_key: str, fake_http_client: FakeHttpClient):
             "JWT_SECRET_KEY": secret_key,
             "JWT_ALGORITHMS": ["HS256"],
             "AUTH_HTTP_CLIENT": fake_http_client,
-            "AUTH_API_BASE_URL": "http://auth-api:5000",
+            "API_BASE_URL": "http://auth-api:5000",
             "AUTH_API_REFRESH_PATH": "/auth/refresh",
         },
     )
