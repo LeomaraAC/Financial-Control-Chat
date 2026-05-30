@@ -1,13 +1,15 @@
 from typing import Final
 
 from src.tools.application.tools.category_tool import CadastrarCategoriaTool, ListarCategoriasTool
+from src.tools.application.tools.transactions_tool import ListarTransactionsTool
 from src.tools.domain.tools import Tool
 
 
 class ToolsRegistry:
     tools: list[Tool] = [
         ListarCategoriasTool(),
-        CadastrarCategoriaTool()
+        CadastrarCategoriaTool(),
+        ListarTransactionsTool(),
     ]
 
     @staticmethod
