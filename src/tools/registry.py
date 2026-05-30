@@ -5,15 +5,14 @@ from src.tools.domain.tools import Tool
 
 
 class ToolsRegistry:
-    @property
-    def tools(self) -> list[Tool]:
-        _ALL_TOOLS: Final[list[Tool]] = [
-            ListarCategoriasTool(),
-            CadastrarCategoriaTool()
-        ]
+    tools: list[Tool] = [
+        ListarCategoriasTool(),
+        CadastrarCategoriaTool()
+    ]
 
-    def get_tool_by_name(self, name: str) -> Tool | None:
+    @staticmethod
+    def get_tool_by_name(name: str) -> Tool | None:
         return next(
-            (t for t in self.tools if t.definitions.name == name),
+            (t for t in ToolsRegistry.tools if t.definitions.name == name),
             None
         )

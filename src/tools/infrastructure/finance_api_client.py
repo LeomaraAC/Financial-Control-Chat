@@ -6,11 +6,16 @@ from config import Config
 
 
 class FinanceApiClient:
-    __headers: tuple[dict[str, str]]
+    __headers: dict[str, str]
 
     def __init__(self, token: str):
-        self.__token = token
-        self.__headers = {"Authorization": f"Bearer {token}"},
+        self.__headers = {"Authorization": self._build_authorization_header(token)}
+
+    @staticmethod
+    def _build_authorization_header(token: str) -> str:
+        if token.lower().startswith("bearer "):
+            return token
+        return f"Bearer {token}"
     
     def get(self, path: str, params: dict | None = None) -> Any:
         response = requests.get(

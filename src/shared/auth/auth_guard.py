@@ -13,7 +13,7 @@ def require_authentication(view_func):
     def wrapped(*args, **kwargs):
         authentication_service = current_app.extensions["authentication_service"]
         result = authentication_service.authenticate(
-            authorization_header=request.headers.get("Authorization"),
+            authorization_header=get_token(),
             refresh_token=request.headers.get("X-Refresh-Token"),
         )
         g.authenticated_user = result.user
@@ -28,3 +28,9 @@ def get_authenticated_user() -> AuthenticatedUser:
     if user is None:
         raise UnauthorizedError("No authenticated user in request context.")
     return user
+
+def get_token() -> str:
+    token = request.headers.get("Authorization")
+    if not token:
+        raise UnauthorizedError("No token provided in Authorization header.")
+    return token
