@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from flask import Flask, jsonify, g
+from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
 from config import get_config
@@ -18,6 +19,7 @@ def create_app(config_name: str | None = None, overrides: dict | None = None) ->
     if overrides:
         app.config.update(overrides)
 
+    _configure_cors(app)
     _register_services(app)
     _register_error_handlers(app)
     _register_response_hooks(app)
@@ -45,6 +47,19 @@ def _register_services(app: Flask) -> None:
     app.extensions["authentication_service"] = AuthenticationService(
         token_service=token_service,
         auth_api_client=auth_api_client,
+    )
+
+
+def _configure_cors(app: Flask) -> None:
+    CORS(
+        app,
+        resources={
+            r"/agent/*": {
+                "origins": app.config["CORS_ALLOWED_ORIGINS"],
+                "allow_headers": app.config["CORS_ALLOW_HEADERS"],
+                "expose_headers": app.config["CORS_EXPOSE_HEADERS"],
+            }
+        },
     )
 
 
@@ -76,5 +91,4 @@ def _register_response_hooks(app: Flask) -> None:
         refreshed_access_token = getattr(g, "refreshed_access_token", None)
         if refreshed_access_token:
             response.headers["X-Access-Token"] = refreshed_access_token
-            response.headers["Access-Control-Expose-Headers"] = "X-Access-Token"
         return response

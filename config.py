@@ -26,6 +26,18 @@ class Config:
     TESTING = False
     SECRET_KEY = os.getenv("SECRET_KEY", "chat-api-secret")
     PORT = int(os.getenv("PORT", "5000"))
+    CORS_ALLOWED_ORIGINS = _as_list(
+        os.getenv("CORS_ALLOWED_ORIGINS"),
+        ["http://localhost:4200"],
+    )
+    CORS_ALLOW_HEADERS = _as_list(
+        os.getenv("CORS_ALLOW_HEADERS"),
+        ["Authorization", "Content-Type", "X-Refresh-Token"],
+    )
+    CORS_EXPOSE_HEADERS = _as_list(
+        os.getenv("CORS_EXPOSE_HEADERS"),
+        ["X-Access-Token"],
+    )
     JWT_SECRET_KEY = os.getenv(
         "JWT_SECRET_KEY",
         "development-jwt-secret-key-with-32-bytes",
