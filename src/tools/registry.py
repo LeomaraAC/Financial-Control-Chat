@@ -1,7 +1,7 @@
 from typing import Final
 
 from src.tools.application.tools.category_tool import CadastrarCategoriaTool, ListarCategoriasTool
-from src.tools.application.tools.transactions_tool import ListarTransactionsTool
+from src.tools.application.tools.transactions_tool import CadastrarTransactionTool, ListarTransactionsTool
 from src.tools.domain.tools import Tool
 
 
@@ -10,6 +10,7 @@ class ToolsRegistry:
         ListarCategoriasTool(),
         CadastrarCategoriaTool(),
         ListarTransactionsTool(),
+        CadastrarTransactionTool(),
     ]
 
     @staticmethod
